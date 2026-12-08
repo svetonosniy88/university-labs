@@ -1,4 +1,4 @@
-"""Check DSA_space using isolated input and output files."""
+"""Check the DSA menu and the standalone formula program."""
 
 from pathlib import Path
 import hashlib
@@ -16,7 +16,8 @@ def require(value, message):
         raise AssertionError(message)
 
 
-def scenario(config, name, commands, files=None, output_directory=False):
+def scenario(config, name, commands, files=None, output_directory=False,
+             program='DSA_space', exit_code=0):
     folder = ROOT / 'build' / 'space-scenarios' / config / name
     folder.mkdir(parents=True, exist_ok=True)
     for filename, text in (files or {}).items():
@@ -24,11 +25,11 @@ def scenario(config, name, commands, files=None, output_directory=False):
     if output_directory:
         (folder / 'output.txt').mkdir(exist_ok=True)
     result = subprocess.run(
-        [str(ROOT / 'build' / 'x64' / config / 'DSA_space' / 'DSA_space.exe')],
+        [str(ROOT / 'build' / 'x64' / config / program / (program + '.exe'))],
         input=commands.encode('utf-8'), cwd=folder,
         stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15,
     )
-    require(result.returncode == 0, (config, name, result.stderr))
+    require(result.returncode == exit_code, (config, name, result.returncode, result.stderr))
     return result.stdout.decode('utf-8'), result.stderr.decode('utf-8'), folder
 
 
@@ -100,6 +101,34 @@ for config in ['Debug', 'Release']:
                                 {'words.txt': 'aaa b cc', 'brackets.txt': '([)]\n()\n'})
     require(out.count('([)] -> No') == 2 and out.count('() -> Yes') == 2,
             'Repeated operations reused stale state')
+
+    formulas = [
+        (' ( ( x * y ) + ( x * z ) ) ', '((x*y)+(x*z))', '(x*(y+z))'),
+        ('((x*z)-(y*z))', '((x*z)-(y*z))', '((x-y)*z)'),
+        ('(((x+y)*2)+((x+y)*3))', '(((x+y)*2)+((x+y)*3))', '((x+y)*(2+3))'),
+        ('(((x*y)*z)+((x*2)*z))', '(((x*y)*z)+((x*2)*z))', '((x*(y+2))*z)'),
+        ('(((x*y)+(x*z))+(x*2))', '(((x*y)+(x*z))+(x*2))', '(x*((y+z)+2))'),
+        ('((x*y)+(z*x))', '((x*y)+(z*x))', '((x*y)+(z*x))'),
+        ('((2^x)*(y-z))', '((2^x)*(y-z))', '((2^x)*(y-z))'),
+        ('z', 'z', 'z'),
+    ]
+    for index, (text, original, expected) in enumerate(formulas):
+        out, err, folder = scenario(config, f'console-formula-{index}', text + '\n',
+                                    program='DSA_lab27')
+        report = f'Enter formula: Original: {original}\nResult: {expected}\n'
+        require(not err and out.replace('\r\n', '\n') == report, (config, text, out, err))
+        require(not (folder / 'output.txt').exists(), 'Formula program wrote an output file')
+
+    for index, text in enumerate(['', '(x+)','(x/y)', '(x*y', '(x*y)z', '10', '(x*w)',
+                                  '(' * 520 + 'x' + '+y)' * 520]):
+        out, err, folder = scenario(config, f'console-bad-formula-{index}', text + '\n',
+                                    program='DSA_lab27', exit_code=1)
+        require(err.startswith('Error:') and 'Result:' not in out, (config, text, err))
+
+    out, err, _ = scenario(config, 'console-formula-without-newline', 'z', program='DSA_lab27')
+    require(not err and 'Result: z' in out, (out, err))
+    out, err, _ = scenario(config, 'console-formula-eof', '', program='DSA_lab27')
+    require(out == 'Enter formula: ' and not err, (out, err))
 
 for p in working:
     after = hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None

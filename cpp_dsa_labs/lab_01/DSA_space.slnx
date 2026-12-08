@@ -5,5 +5,13 @@
   <Folder Name="/Элементы решения/">
     <File Path="output.txt" />
   </Folder>
+  <Folder Name="/Подготовка к экзамену/">
+    <File Path="../materials/exam/binary_tree.h" />
+    <File Path="../materials/exam/binary_tree.cpp" />
+    <File Path="../materials/exam/forward_list.h" />
+    <File Path="../materials/exam/forward_list.cpp" />
+    <File Path="../materials/exam/Source.cpp" />
+  </Folder>
+  <Project Path="../lab_03/DSA_lab27.vcxproj" Id="54081665-336f-4ec1-a50f-306d3b521745" DefaultStartup="true" />
   <Project Path="lab_01.vcxproj" Id="2e7fcf64-bc91-4d18-ae16-e28dad759711" />
 </Solution>

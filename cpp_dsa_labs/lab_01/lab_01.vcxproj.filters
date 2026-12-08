@@ -44,8 +44,8 @@
     <None Include="brackets.txt">
       <Filter>Resource Files</Filter>
     </None>
-    <ClCompile Include="study.cpp">
+    <None Include="study.cpp">
       <Filter>Source Files</Filter>
-    </ClCompile>
+    </None>
   </ItemGroup>
 </Project>
