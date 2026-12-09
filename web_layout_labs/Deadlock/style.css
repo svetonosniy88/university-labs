@@ -1,0 +1,386 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #10191d;
+    color: #e6e4da;
+    font: 16px/1.6 "Segoe UI", Arial, sans-serif;
+    color-scheme: dark;
+}
+
+main {
+    max-width: 1120px;
+    margin: auto;
+    padding: 32px 32px 48px;
+}
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+h1, h2, .masthead strong {
+    color: #f5eccf;
+    font-family: Georgia, serif;
+}
+
+h1 {
+    margin-bottom: 12px;
+    font-size: clamp(2.15rem, 5vw, 3.8rem);
+    line-height: 1.06;
+}
+
+h2 {
+    margin-bottom: 10px;
+    line-height: 1.2;
+    font-size: 1.65rem;
+}
+
+h3 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+}
+
+small {
+    color: #a4b8b8;
+    font: 0.63em "Segoe UI", sans-serif;
+}
+
+a {
+    color: #9bd6c9;
+}
+
+a:hover {
+    color: #f3d89a;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid #e8c67d;
+    outline-offset: 3px;
+}
+
+section {
+    margin-top: 28px;
+}
+
+.shell {
+    background: #15252a;
+}
+
+.masthead, .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+}
+
+.masthead {
+    height: 70px;
+    border-bottom: 1px solid #415157;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.15;
+}
+
+.masthead a {
+    text-decoration: none;
+}
+
+.masthead strong {
+    font-size: 2.15rem;
+    letter-spacing: 0.03em;
+}
+
+.masthead span, .footer {
+    color: #b6c5c2;
+}
+
+.masthead span {
+    font-size: 0.85rem;
+}
+
+.footer {
+    height: 42px;
+    border-top: 1px solid #415157;
+    font-size: 0.88rem;
+}
+
+.footer time {
+    font-variant-numeric: tabular-nums;
+}
+
+.sidebar {
+    min-height: 100vh;
+    border-right: 1px solid #415157;
+    padding: 26px 14px;
+}
+
+nav a {
+    display: block;
+    padding: 10px 12px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid #304248;
+    color: #e6e4da;
+    text-decoration: none;
+}
+
+nav a:hover, nav a:focus-visible {
+    background: #263d43;
+}
+
+.cover {
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(330px, 42vw, 450px);
+    padding: clamp(20px, 5vw, 50px);
+    border: 1px solid #4a5e60;
+    background: linear-gradient(90deg, #0d171bf5, #12272c74 63%, #12272c28),
+        linear-gradient(0deg, #10191de3, transparent 70%),
+        #203439 url("images/city.jpg") center 48% / cover no-repeat;
+}
+
+.cover h1 {
+    font-size: clamp(2.8rem, 8vw, 6.6rem);
+    margin-bottom: 15px;
+}
+
+.cover p, .lead {
+    max-width: 65ch;
+    color: #c9d2cd;
+    font-size: 1.05rem;
+}
+
+.button {
+    display: inline-block;
+    padding: 9px 16px;
+    background: #e1c484;
+    color: #162124;
+    border: 1px solid #e1c484;
+    text-decoration: none;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.button:hover {
+    color: #162124;
+    background: #f3d89a;
+}
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 14px;
+}
+
+.tile, .panel, .hero-card {
+    border: 1px solid #3c5257;
+    background: #19292e;
+    padding: 18px;
+}
+
+.tile {
+    text-decoration: none;
+}
+
+.tile:hover {
+    background: #24383e;
+}
+
+.tile strong, .tile span {
+    display: block;
+}
+
+.tile span {
+    color: #c9d2cd;
+}
+
+.hero-card {
+    display: grid;
+    grid-template-columns: minmax(160px, 36%) 1fr;
+    align-items: center;
+    gap: 24px;
+    margin: 20px 0;
+}
+
+.portrait {
+    border: 1px solid #516367;
+    background: linear-gradient(145deg, #32484a, #172227 76%);
+    cursor: zoom-in;
+    padding: 0;
+}
+
+.portrait img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+}
+
+dialog {
+    max-width: 88vw;
+    max-height: 92vh;
+    padding: 14px;
+    background: #19292e;
+    border: 1px solid #516367;
+}
+
+dialog::backdrop {
+    background: #070b0be0;
+}
+
+dialog img {
+    display: block;
+    max-width: 100%;
+    max-height: 72vh;
+    margin-top: 12px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+caption {
+    text-align: left;
+    color: #b9c9c7;
+    padding: 0 0 8px;
+}
+
+td, th {
+    padding: 10px 12px;
+    border: 1px solid #3c5257;
+    text-align: left;
+    vertical-align: top;
+}
+
+thead {
+    background: #263d43;
+}
+
+tbody tr:nth-child(even) {
+    background: #19292e;
+}
+
+.steps li {
+    margin-bottom: 8px;
+}
+
+.scene .map-image {
+    width: 100%;
+    max-width: 502px;
+    max-height: none;
+    height: auto;
+    display: block;
+    border: 1px solid #516367;
+    object-fit: contain;
+}
+
+.scene-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 502px) minmax(190px, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.lane-list a {
+    display: block;
+    margin-bottom: 9px;
+    padding: 8px 10px;
+    border-left: 4px solid;
+    background: #19292e;
+    text-decoration: none;
+}
+
+.yellow { color: #f0c77c; }
+.blue { color: #a4cafa; }
+.green { color: #a0d4ae; }
+
+.scene {
+    margin: 18px 0 24px;
+}
+
+.scene img {
+    width: 100%;
+    height: auto;
+    max-height: 470px;
+    object-fit: cover;
+    display: block;
+    border: 1px solid #516367;
+}
+
+.scene figcaption {
+    color: #abbebb;
+    margin-top: 5px;
+    font-size: 0.9rem;
+}
+
+.scene.compact {
+    max-width: 520px;
+}
+
+.scene.compact img {
+    max-height: none;
+    object-fit: contain;
+}
+
+.feedback {
+    max-width: 590px;
+}
+
+.field {
+    margin-bottom: 17px;
+}
+
+.field label {
+    display: block;
+}
+
+.field input, .field select, .field textarea {
+    width: 100%;
+    margin-top: 4px;
+    padding: 8px;
+    border: 1px solid #657b7d;
+    background: #10191d;
+    color: #e6e4da;
+    font: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.field [aria-invalid="true"] {
+    border-color: #ffac9d;
+}
+
+.error {
+    color: #ffac9d;
+    margin-bottom: 0;
+}
+
+.source {
+    margin-top: 28px;
+    color: #a4b8b8;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 650px) {
+    main { padding: 20px 16px 32px; }
+    .hero-card { grid-template-columns: 1fr; gap: 14px; padding: 12px; }
+    .scene-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 400px) {
+    .masthead, .footer { padding-inline: 12px; }
+}
+
+@media (max-width: 135px) {
+    .sidebar { padding: 14px 5px; }
+    nav a { padding: 8px 4px; font-size: 0.88rem; }
+}

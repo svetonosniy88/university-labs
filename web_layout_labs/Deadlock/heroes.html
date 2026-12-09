@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Герои — Deadlock</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Мой пул героев</h1>
+        <p class="lead">Бибоп вытягивает цель из укрытия, Билли навязывает бой вблизи, Грейвс мешает противнику пройти через узкие участки карты. Нажми на портрет, чтобы увеличить его.</p>
+
+        <article class="hero-card">
+            <button type="button" class="portrait" aria-label="Увеличить портрет Бибопа"><img src="images/bebop.png" alt="Бибоп"></button>
+            <div>
+                <h2>Бибоп <small>Bebop</small></h2>
+                <p>С помощью крюка Бибоп притягивает противника. После притягивания можно повесить бомбу или отбросить цель апперкотом. Луч удобнее вести по врагам, у которых мало возможностей уйти за укрытие.</p>
+                <p><strong>На практике.</strong> Перед крюком проверь, куда попадёт враг. Хорошая позиция для Бибопа — та, из которой союзники сразу смогут продолжить атаку.</p>
+                <a href="https://deadlock.wiki/Bebop" target="_blank" rel="noopener">Способности Бибопа</a>
+            </div>
+        </article>
+
+        <article class="hero-card">
+            <button type="button" class="portrait" aria-label="Увеличить портрет Билли"><img src="images/billy.png" alt="Билли"></button>
+            <div>
+                <h2>Билли <small>Billy</small></h2>
+                <p>Билли сражается вблизи. Удар битой по земле создаёт волну, которая подбрасывает врагов. В тесном проходе труднее уйти от его атаки, чем на открытой улице.</p>
+                <p><strong>На практике.</strong> Подходи через укрытие и оставляй рывок на отход. Если враг ждёт тяжёлый удар и готов парировать, смени темп.</p>
+                <a href="https://deadlock.wiki/Billy" target="_blank" rel="noopener">Способности Билли</a>
+            </div>
+        </article>
+
+        <article class="hero-card">
+            <button type="button" class="portrait" aria-label="Увеличить портрет Грейвс"><img src="images/graves.png" alt="Грейвс"></button>
+            <div>
+                <h2>Грейвс <small>Graves</small></h2>
+                <p>Грейвс призывает духов из банки и перекрывает проходы линией хватающих рук. Призванные существа давят на противника, пока она держит безопасную дистанцию.</p>
+                <p><strong>На практике.</strong> Ставь руки поперёк прохода, через который врагу нужно отступить или зайти. Следи за боковыми подходами, откуда противник может обойти тебя.</p>
+                <a href="https://deadlock.wiki/Graves" target="_blank" rel="noopener">Способности Грейвс</a>
+            </div>
+        </article>
+
+        <dialog id="portrait-dialog">
+            <form method="dialog"><button class="button" type="submit">Закрыть</button></form>
+            <img id="large-portrait" alt="">
+        </dialog>
+        <p class="source">Портреты Valve опубликованы в The Deadlock Wiki.</p>
+    </main>
+    <script>
+        var dialog = document.getElementById("portrait-dialog");
+        var largePortrait = document.getElementById("large-portrait");
+        var portraits = document.querySelectorAll(".portrait");
+
+        for (var i = 0; i < portraits.length; i++) {
+            portraits[i].onclick = function () {
+                var image = this.querySelector("img");
+                largePortrait.src = image.src;
+                largePortrait.alt = image.alt;
+                dialog.showModal();
+            };
+        }
+    </script>
+</body>
+</html>

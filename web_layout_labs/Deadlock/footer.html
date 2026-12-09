@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Подвал</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="shell">
+    <footer class="footer">
+        <span>Deadlock · Дмитрий Кузнецов</span>
+        <time id="clock"></time>
+    </footer>
+    <script>
+        function showClock() {
+            document.getElementById("clock").textContent = new Date().toLocaleTimeString("ru-RU");
+        }
+
+        showClock();
+        setInterval(showClock, 1000);
+    </script>
+</body>
+</html>

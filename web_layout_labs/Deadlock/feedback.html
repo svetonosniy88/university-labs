@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Отзывы — Deadlock</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Отзывы</h1>
+        <p class="lead">Предложи правку или оставь заметку для справочника.</p>
+
+        <form class="feedback panel" id="feedback-form" novalidate>
+            <div class="field">
+                <label for="name">Имя</label>
+                <input type="text" id="name" name="name" required aria-describedby="name-error">
+                <p class="error" id="name-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+                <label for="hero">Герой</label>
+                <select id="hero" name="hero">
+                    <option>Любой герой</option>
+                    <option>Бибоп</option>
+                    <option>Билли</option>
+                    <option>Грейвс</option>
+                    <option>Другой герой</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="review">Отзыв</label>
+                <textarea id="review" name="review" rows="5" required aria-describedby="review-error"></textarea>
+                <p class="error" id="review-error" aria-live="polite"></p>
+            </div>
+            <button type="submit" class="button">Отправить отзыв</button>
+        </form>
+    </main>
+    <script>
+        var form = document.getElementById("feedback-form");
+        var nameField = document.getElementById("name");
+        var reviewField = document.getElementById("review");
+
+        form.onsubmit = function (event) {
+            event.preventDefault();
+
+            var player = nameField.value.trim();
+            var review = reviewField.value.trim();
+            document.getElementById("name-error").textContent = player ? "" : "Введите имя.";
+            document.getElementById("review-error").textContent = review ? "" : "Напишите отзыв.";
+            nameField.setAttribute("aria-invalid", !player);
+            reviewField.setAttribute("aria-invalid", !review);
+
+            if (!player) {
+                nameField.focus();
+            } else if (!review) {
+                reviewField.focus();
+            } else {
+                alert("Спасибо, " + player + "! Отзыв принят.");
+                form.reset();
+                nameField.focus();
+            }
+        };
+    </script>
+</body>
+</html>

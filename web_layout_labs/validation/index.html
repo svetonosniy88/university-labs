@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Лабораторная работа № 12</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Лабораторная работа № 12</h1>
+    <h2>Форма регистрации</h2>
+
+    <form id="register_form" novalidate>
+        <div class="field">
+            <label for="name">Введите имя пользователя</label>
+            <input type="text" id="name" placeholder="Имя пользователя" required>
+            <span class="error" id="name_error"></span>
+        </div>
+        <div class="field">
+            <label for="password_1">Введите пароль</label>
+            <input type="password" id="password_1" class="password_input">
+            <span class="error" id="password_error"></span>
+        </div>
+        <div class="field">
+            <label for="password_2">Повторите пароль</label>
+            <input type="password" id="password_2" class="password_input">
+            <span class="error" id="repeat_error"></span>
+        </div>
+        <div class="field">
+            <label for="email">Введите электронную почту</label>
+            <input type="email" id="email" placeholder="name@example.com">
+            <span class="error" id="email_error"></span>
+        </div>
+        <div class="field">
+            <label for="agreement">Я согласен с условиями регистрации</label>
+            <input type="checkbox" id="agreement">
+            <span class="error" id="agreement_error"></span>
+        </div>
+        <button type="submit">Отправить</button>
+    </form>
+
+    <script src="script.js"></script>
+</body>
+</html>

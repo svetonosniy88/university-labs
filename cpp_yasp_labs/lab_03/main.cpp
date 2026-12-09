@@ -9,12 +9,14 @@
 import lab_queue;
 import lab_io;
 
-// ЯСП, лабораторная № 3. Вариант 4B — шаблон очереди на указателях.
+// ЯСП, лабораторная № 3. Шаблон очереди на массиве (4A) и на указателях (4B).
+// Добавление в конец, просмотр и извлечение головы, длина, поиск от головы,
+// загрузка, печать и сохранение. Типы элементов: число, строка и студент.
 // Кузнецов Дмитрий Олегович, группа 91.
 
 // Меню работает с выбранной очередью. Возврат к типам сохраняет её содержимое.
-template<class X>
-void run_menu(Queue<X>& queue, const char* type, const char* format)
+template<template<class> class QueueType, class X>
+void run_menu(QueueType<X>& queue, const char* type, const char* format)
 {
     while (std::cin)
     {
@@ -87,31 +89,58 @@ void run_menu(Queue<X>& queue, const char* type, const char* format)
     }
 }
 
+template<template<class> class QueueType>
+void choose_type(QueueType<std::int32_t>& numbers, QueueType<std::string>& strings,
+                 QueueType<Student>& students)
+{
+    while (std::cin)
+    {
+        std::cout << "\n1. Integers\n"
+                     "2. Strings\n"
+                     "3. Students\n"
+                     "0. Back\n";
+
+        std::uint32_t type{};
+        if (!read_choice("Choice: ", type, 0, 3) || type == 0)
+            return;
+
+        switch (type)
+        {
+        case 1: run_menu(numbers, "integers", "an integer from -2147483648 to 2147483647"); break;
+        case 2: run_menu(strings, "strings", "a line of text"); break;
+        case 3: run_menu(students, "students", "record number|full name|group"); break;
+        }
+    }
+}
+
 int main()
 {
 #ifdef _WIN32
     ConsoleEncoding console;
 #endif
-    Queue<std::int32_t> numbers;
-    Queue<std::string> strings;
-    Queue<Student> students;
+    ArrayQueue<std::int32_t> array_numbers;
+    ArrayQueue<std::string> array_strings;
+    ArrayQueue<Student> array_students;
+    Queue<std::int32_t> linked_numbers;
+    Queue<std::string> linked_strings;
+    Queue<Student> linked_students;
+
     try
     {
         while (std::cin)
         {
-            std::uint32_t type{};
-            std::cout << "\n1. Integers\n"
-                         "2. Strings\n"
-                         "3. Students\n"
+            std::cout << "\n1. 4A - Array queue\n"
+                         "2. 4B - Linked queue\n"
                          "0. Exit\n";
-            if (!read_choice("Choice: ", type, 0, 3) || type == 0)
+
+            std::uint32_t implementation{};
+            if (!read_choice("Choice: ", implementation, 0, 2) || implementation == 0)
                 break;
-            switch (type)
-            {
-            case 1: run_menu(numbers, "integers", "an integer from -2147483648 to 2147483647"); break;
-            case 2: run_menu(strings, "strings", "a line of text"); break;
-            case 3: run_menu(students, "students", "record number|full name|group"); break;
-            }
+
+            if (implementation == 1)
+                choose_type(array_numbers, array_strings, array_students);
+            else
+                choose_type(linked_numbers, linked_strings, linked_students);
         }
     }
     catch (const std::exception& error)

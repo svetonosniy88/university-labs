@@ -1,0 +1,36 @@
+#register_form {
+    max-width: 300px;
+    margin: 10px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+}
+
+input {
+    font: inherit;
+}
+
+#name {
+    text-transform: capitalize;
+}
+
+#agreement {
+    align-self: flex-start;
+}
+
+button {
+    width: 100%;
+    padding: 5px;
+    font: inherit;
+}
+
+.error {
+    color: #b00020;
+}
+
+.invalid {
+    outline: 2px solid #b00020;
+}

@@ -1,0 +1,24 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN" "http://www.w3.org/TR/html4/frameset.dtd">
+<html lang="ru">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Deadlock — справочник игрока</title>
+    <script>
+        function resizeMenu() {
+            document.getElementById("layout").cols = window.innerWidth < 680 ? "100,*" : "206,*";
+        }
+    </script>
+</head>
+<frameset rows="70,*,42" frameborder="0" border="0" onload="resizeMenu()" onresize="resizeMenu()">
+    <frame src="header.html" name="header" title="Шапка сайта" scrolling="no" noresize>
+    <frameset cols="206,*" id="layout" frameborder="0" border="0">
+        <frame src="menu.html" name="menu" title="Разделы сайта" noresize>
+        <frame src="home.html" name="content" title="Содержимое раздела">
+    </frameset>
+    <frame src="footer.html" name="footer" title="Подвал сайта" scrolling="no" noresize>
+    <noframes>
+        <body><p><a href="home.html">Открыть справочник Deadlock</a></p></body>
+    </noframes>
+</frameset>
+</html>

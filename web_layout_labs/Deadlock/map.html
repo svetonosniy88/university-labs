@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Карта Нью-Йорка — Deadlock</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Карта Нью-Йорка</h1>
+        <p class="lead">Нажми на жёлтый, синий или зелёный ромб на миникарте. Каждый открывает отдельную страницу линии с игровым кадром, ориентирами и советами.</p>
+
+        <div class="scene-layout">
+            <figure class="scene">
+                <img class="map-image" id="city-map" src="images/map.png" width="502" height="560" usemap="#city" alt="Игровая миникарта Нью-Йорка, база Архиматери сверху, база Скрытого короля снизу">
+                <map name="city">
+                    <area shape="circle" coords="105,393,43" href="york.html" alt="York, жёлтая линия">
+                    <area shape="circle" coords="221,362,43" href="broadway.html" alt="Broadway, синяя линия">
+                    <area shape="circle" coords="385,402,43" href="greenwich.html" alt="Greenwich, зелёная линия">
+                </map>
+                <figcaption>Игровая миникарта после City Never Sleeps, вид со стороны Скрытого короля.</figcaption>
+            </figure>
+            <section>
+                <h2>Линии</h2>
+                <div class="lane-list">
+                    <a class="yellow" href="york.html">York · жёлтая</a>
+                    <a class="blue" href="broadway.html">Broadway · синяя</a>
+                    <a class="green" href="greenwich.html">Greenwich · зелёная</a>
+                </div>
+                <h2>Базы</h2>
+                <p><strong>Сверху</strong> — Архиматерь (Archmother).<br>
+                    <strong>Снизу</strong> — Скрытый король (Hidden King).</p>
+                <p>В матче миникарта разворачивается так, чтобы твоя база всегда была внизу. За Архиматерь Greenwich будет слева, а York справа.</p>
+            </section>
+        </div>
+
+        <p class="source"><a href="https://deadlock.wiki/File:Map_colored.png" target="_blank" rel="noopener">Изображение миникарты</a> · <a href="https://deadlock.wiki/Minimap" target="_blank" rel="noopener">Ориентация карты</a> · <a href="https://deadlock.wiki/Patron" target="_blank" rel="noopener">Патроны</a></p>
+    </main>
+    <script>
+        var mapImage = document.getElementById("city-map");
+        var areas = document.querySelectorAll("map area");
+        var originalCoords = [];
+
+        for (var i = 0; i < areas.length; i++) {
+            originalCoords.push(areas[i].coords.split(","));
+        }
+
+        function resizeAreas() {
+            var scale = mapImage.clientWidth / mapImage.naturalWidth;
+            if (!scale) return;
+
+            for (var i = 0; i < areas.length; i++) {
+                var coords = originalCoords[i];
+                areas[i].coords = Math.round(coords[0] * scale) + ","
+                    + Math.round(coords[1] * scale) + "," + Math.round(coords[2] * scale);
+            }
+        }
+
+        window.addEventListener("load", resizeAreas);
+        window.addEventListener("resize", resizeAreas);
+    </script>
+</body>
+</html>

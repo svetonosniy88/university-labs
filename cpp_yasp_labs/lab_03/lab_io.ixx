@@ -25,7 +25,7 @@ export module lab_io;
 import lab_queue;
 
 /*
- * Лабораторная работа № 3, вариант 4B.
+ * Лабораторная работа № 3, варианты 4A и 4B.
  * Сервисные функции: проверенный ввод, загрузка и сохранение очереди.
  * Кузнецов Дмитрий Олегович, группа 91.
  */
@@ -251,9 +251,9 @@ bool read_path(fs::path& path, const char* prompt)
     return true;
 }
 
-// Открывает обычный файл. Queue::load проверяет записи до замены очереди.
-template<class X>
-void load_from_file(Queue<X>& queue, const fs::path& name)
+// Открывает обычный файл. Метод load проверяет записи до замены очереди.
+template<class QueueType>
+void load_from_file(QueueType& queue, const fs::path& name)
 {
     if (!fs::exists(name))
         throw std::runtime_error("Input file does not exist.");
@@ -268,8 +268,8 @@ void load_from_file(Queue<X>& queue, const fs::path& name)
 }
 
 // Повторяет запрос файла при ошибке. Очередь заменяется только после успешного чтения.
-export template<class X>
-void load_queue(Queue<X>& queue)
+export template<class QueueType>
+void load_queue(QueueType& queue)
 {
     while (true)
     {
@@ -344,8 +344,8 @@ void save_to_file(const char* content, const fs::path& path, bool overwrite)
 }
 
 // Запрашивает путь, подтверждение создания папок и перезаписи очереди.
-export template<class X>
-void save_queue(const Queue<X>& queue)
+export template<class QueueType>
+void save_queue(const QueueType& queue)
 {
     while (true)
     {
