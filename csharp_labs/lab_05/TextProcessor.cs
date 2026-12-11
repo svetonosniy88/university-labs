@@ -58,7 +58,7 @@ namespace lab_05
 
         public static string process_stream(string text)
         {
-            UTF8Encoding encoding = new UTF8Encoding(false);
+            UTF8Encoding encoding = new UTF8Encoding();
             using MemoryStream memory = new MemoryStream(encoding.GetBytes(text));
             using StreamReader memrdr = new StreamReader(memory, encoding, false);
             StringBuilder result = new StringBuilder();

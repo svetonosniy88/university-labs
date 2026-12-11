@@ -1,5 +1,3 @@
-using System.Text;
-
 namespace lab_05
 {
     public partial class Form1 : Form
@@ -16,7 +14,7 @@ namespace lab_05
         {
             try
             {
-                using StreamWriter writer = new StreamWriter(path, false, new UTF8Encoding(false));
+                using StreamWriter writer = new StreamWriter(path);
                 writer.Write(text);
                 return true;
             }
@@ -61,7 +59,6 @@ namespace lab_05
             if (confirm_changes())
             {
                 inputBox.Clear();
-                resultBox.Clear();
                 currentPath = "";
                 changed = false;
             }
@@ -73,7 +70,7 @@ namespace lab_05
                 return;
             try
             {
-                using StreamReader reader = new StreamReader(openFileDialog.FileName, Encoding.UTF8);
+                using StreamReader reader = new StreamReader(openFileDialog.FileName);
                 string text = reader.ReadToEnd();
                 inputBox.Text = text.ReplaceLineEndings(Environment.NewLine);
                 resultBox.Clear();

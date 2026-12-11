@@ -157,7 +157,6 @@ namespace lab_05
             resultBox.WordWrap = false;
             resultBox.ScrollBars = ScrollBars.Both;
             resultBox.Dock = DockStyle.Fill;
-            resultBox.MaxLength = 0;
             resultBox.TabIndex = 1;
             resultBox.ReadOnly = true;
 
