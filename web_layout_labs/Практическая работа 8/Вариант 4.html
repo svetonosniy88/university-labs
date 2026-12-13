@@ -16,7 +16,7 @@
         }
 
         function calculate() {
-            var input = prompt("Введите время заполнения в минутах (от 0 до 30):", "30");
+            var input = prompt("Введите время заполнения в минутах (от 0 до 30):", "17");
             if (input === null) return;
 
             var minutes = readNumber(input);
@@ -34,8 +34,7 @@
                 units = "2 м³/ч";
             }
 
-            document.getElementById("level").textContent = "Через " + String(minutes).replace(".", ",")
-                + " мин уровень воды составит " + waterLevel(flow, minutes) + " см.";
+            document.getElementById("level").textContent = "Через " + String(minutes).replace(".", ",") + " мин уровень воды составит " + waterLevel(flow, minutes) + " см.";
             document.getElementById("flow").textContent = "Расход воды " + units;
 
             var rows = "";

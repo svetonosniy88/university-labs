@@ -11,6 +11,7 @@
 
 #include <exception>
 #include <iostream>
+#include <fstream>
 #include <string>
 
 using formula::NODE;
@@ -62,31 +63,25 @@ void task27(NODE*& node)
 
 int main()
 {
-    std::cout << "Enter formula: ";
-    std::string line;
-    NODE* root{};
-    int status{};
-
-    if (std::getline(std::cin, line))
+    std::ifstream file("input.txt");
+    if (!file.is_open())
     {
-        try
-        {
-            root = formula::read_formula(line);
-            std::cout << "Original: ";
-            formula::print_formula(std::cout, root);
-
-            task27(root);
-            std::cout << "\nResult: ";
-            formula::print_formula(std::cout, root);
-            std::cout << '\n';
-        }
-        catch (const std::exception& error)
-        {
-            std::cerr << "Error: " << error.what() << '\n';
-            status = 1;
-        }
+        std::cout << "Ошибка открытия файла" << std::endl;
+        return 1;
     }
 
-    formula::clear_tree(root);
-    return status;
+    std::string line;
+
+    if (std::getline(file, line))
+    {
+        NODE* root = formula::read_formula(line);
+        std::cout << "original: ";
+        formula::print_formula(std::cout, root);
+        task27(root);
+        formula::print_formula(std::cout, root);
+        formula::clear_tree(root);
+    }
+
+    file.close();
+    return 0;
 }
