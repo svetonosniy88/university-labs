@@ -107,6 +107,29 @@ void btree::BTREE::print(std::ostream& stream)
 	printRec(root, 0, stream);
 }
 
+void printFormulaRec(btree::ptrNODE ptr, std::ostream& stream)
+{
+	if (ptr)
+	{
+		if (!ptr->left && !ptr->right)
+			stream << ptr->info;
+		else
+		{
+			stream << '(';
+			printFormulaRec(ptr->left, stream);
+			stream << ptr->info;
+			printFormulaRec(ptr->right, stream);
+			stream << ')';
+		}
+	}
+}
+
+void btree::BTREE::print_formula(std::ostream& stream)
+{
+	printFormulaRec(root, stream);
+	stream << '\n';
+}
+
 void addRec(btree::ptrNODE& t, btree::TInfo elem)
 {
 	if (!t)
